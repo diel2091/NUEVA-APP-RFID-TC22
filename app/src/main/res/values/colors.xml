@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Paleta SAP Fiori Horizon ===== -->
+    <color name="sap_brand">#0070F2</color>          <!-- Azul SAP (primario / acento)      -->
+    <color name="sap_brand_dark">#0057D2</color>     <!-- Azul presionado / barra de estado  -->
+    <color name="sap_shell">#354A5F</color>          <!-- Barra superior (shell) / neutro    -->
+    <color name="sap_bg">#F5F6F7</color>             <!-- Fondo de la app                    -->
+    <color name="sap_surface">#FFFFFF</color>        <!-- Tarjetas / campos de texto         -->
+    <color name="sap_border">#D9D9D9</color>         <!-- Separadores                        -->
+    <color name="sap_text">#1D2D3E</color>           <!-- Texto principal                    -->
+    <color name="sap_text_secondary">#556B82</color> <!-- Texto secundario                   -->
+    <color name="sap_hint">#89919A</color>           <!-- Placeholders                       -->
+    <color name="sap_positive">#256F3A</color>       <!-- Verde éxito                        -->
+    <color name="sap_negative">#BB0000</color>       <!-- Rojo error / destructivo           -->
+    <color name="sap_critical">#E76500</color>       <!-- Naranja advertencia                -->
+    <color name="sap_gold">#F0AB00</color>           <!-- Dorado SAP                         -->
+    <color name="sap_on_color">#FFFFFF</color>       <!-- Texto sobre color                  -->
+</resources>
