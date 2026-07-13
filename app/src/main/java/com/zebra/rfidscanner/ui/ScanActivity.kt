@@ -181,51 +181,12 @@ class ScanActivity : AppCompatActivity() {
 
         val ts = CsvExporter.timestamp()
 
-        // Paso 1: elegir formato — las opciones con datos completos van primero
-        val formats = arrayOf(
-            "🏷️ EAN detallado (.csv)",
-            "📊 EAN + Cantidad — Excel (.xlsx)",
-            "📋 Solo EPC (.csv)"
-        )
-        AlertDialog.Builder(this)
-            .setTitle("Seleccionar formato")
-            .setItems(formats) { _, format ->
-                isXlsxExport = false
-                when (format) {
-                    0 -> {
-                        pendingCsvContent = CsvExporter.buildEanCsv(tags)
-                        pendingCsvName = "rfid_ean_$ts.csv"
-                    }
-                    1 -> {
-                        // XLSX: solo EANs válidos, omite EPCs sin EAN
-                        pendingXlsxBytes = CsvExporter.buildEanQtyXlsx(tags)
-                        pendingCsvName = "rfid_ean_qty_$ts.xlsx"
-                        isXlsxExport = true
-                    }
-                    2 -> {
-                        pendingCsvContent = CsvExporter.buildEpcCsv(tags)
-                        pendingCsvName = "rfid_epc_$ts.csv"
-                    }
-                }
-                // Paso 2: elegir destino
-                val destinations = arrayOf("📁 Guardar en PDT", "🌐 Exportar a carpeta de red")
-                AlertDialog.Builder(this)
-                    .setTitle("Exportar a")
-                    .setItems(destinations) { _, dest ->
-                        when (dest) {
-                            0 -> {
-                                if (isXlsxExport) {
-                                    saveXlsxLauncher.launch(pendingCsvName)
-                                } else {
-                                    saveLauncher.launch(pendingCsvName)
-                                }
-                            }
-                            1 -> exportToNetwork()
-                        }
-                    }
-                    .show()
-            }
-            .show()
+        // Exportación automática: CSV con información completa (EPC + EAN/GTIN)
+        // enviado directo a la carpeta de red configurada.
+        isXlsxExport = false
+        pendingCsvContent = CsvExporter.buildEanCsv(tags)
+        pendingCsvName = "rfid_ean_$ts.csv"
+        exportToNetwork()
     }
 
  
